@@ -4,6 +4,57 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <title>Shop</title>
+    <style>
+        *{
+         margin: 0;
+         padding: 0;
+         box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Montserrat", sans-serif;
+            font-weight: 200;
+            color: var(--tg-theme-text-color);
+            background: var(--tg-theme-bg-color);
+        }
+        #main {
+        width: 100%;
+        padding: 20px;
+        text-align: center;
+        }
+        #form{
+        display:none;
+        text-align:center;
+        }
+        h1 {
+        margin-top: 50px;
+        margin-bottom: 19px;
+        }
+        img{
+            width: 70px;
+            margin: 30px auto;
+        }
+        p{
+            width:350px;
+            margin: 0 auto;
+        }
+        button{
+            border: 8;
+            border-radius: 5px;
+            margin-top: 58px;
+            height: 68px;
+            width: 280px;
+            font-size: 20px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 560ms ease;
+            color: var(--tg-theme-button-color);
+            background: var(--tg-theme-button-text-color);
+        }
+        button:hover {
+            background: var(--tg-theme-secondary-bg-color);
+        }
+    </style>
 </head>
 <body>
     <div id="main">
@@ -12,5 +63,55 @@
         <p>lorem dcscdsv</p>
         <button type="button" id="buy">Купить</button>
     </div>
+    <form id="form">
+        <input type="text" placeholder="Имя" id="user_name">
+        <input type="text" placeholder="Email" id="user_email">
+        <input type="text" placeholder="Телефон" id="user_phone">
+        <div id="error"></div>
+        <button id="order">Оформить</button>
+    </form>
+    <script src="https://telegram.org/js/telegram-web-app.js?59"></script>
+    <script>
+        let tg=window.Telegram.WebApp;
+        let buy=document.getElementById("buy");
+        let order=document.getElementById("order");
+        tg.expand();/*раскрыть приложение на полный экран*/
+
+        buy.addEventListiener("click", ()=>{
+            document.getElementById("main").style.display = "none";/*выключаем форму main*/
+            document.getElementById("form").style.display = "block";/*включаем форму form*/
+            document.getElementById("user_name").value = tg.initDataUnsafe.user.first_name + " " + tg.initDataUnsafe.user.last_name;/*Отображаем имя и фамилию пользователя из данных.*/
+
+        });
+        order.addEventListiener("click", ()=>{
+            document.getElementById("error").innerText="";
+            let name=document.getElementById("user_name").value;
+            let email=document.getElementById("user_email").value;
+            let phone=document.getElementById("user_phone").value;
+            /*Обработчик ошибок*/
+            if(name.length<5){
+                document.getElementById("error").innerText="Ошибка в имени";
+                return;
+            }
+            if(email.length<5){
+                document.getElementById("error").innerText="Ошибка в имени";
+                return;
+            }
+            if(phone.length<5){
+                document.getElementById("error").innerText="Ошибка в имени";
+                return;
+            }
+            /*Передача данных внутрь телеграм бота*/
+            /*Словарь*/
+            let data={
+                name: name;
+                email: email;
+                phone: phone
+            }
+            tg.sendData(JSON.stringify(data));/*переведем в строку и передадим в data*/
+
+            tg.close();/*Закрыть приложение*/
+        });
+    </script>
 </body>
 </html>
